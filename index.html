@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<title>FlashMed</title>
+</head>
+<body>
+<header>
+  <h1>⚡ FlashMed</h1>
+  <select id="deckSelect" aria-label="Paquet"></select>
+  <button id="btnNewDeck" class="ghost">＋ Paquet</button>
+</header>
+
+<main>
+  <!-- RÉVISION -->
+  <section id="view-review" class="view active">
+    <p id="reviewInfo" class="muted"></p>
+    <div id="card" class="card" tabindex="0" role="button" aria-label="Retourner la carte"></div>
+    <div id="actions" class="actions" hidden>
+      <button data-grade="0" class="bad">❌ Raté</button>
+      <button data-grade="1" class="ok">👍 Su</button>
+      <button data-grade="2" class="easy">⭐ Facile</button>
+    </div>
+  </section>
+
+  <!-- CARTES -->
+  <section id="view-cards" class="view">
+    <div class="panel">
+      <h2>Nouvelle carte</h2>
+      <textarea id="newQ" rows="2" placeholder="Question (ex : Pourquoi la TSH augmente en cas d'hypothyroïdie ?)"></textarea>
+      <textarea id="newA" rows="3" placeholder="Réponse (ajoute le « pourquoi », pas juste le mot)"></textarea>
+      <button id="btnAdd" class="primary">Ajouter la carte</button>
+    </div>
+    <input id="search" type="search" placeholder="🔍 Rechercher une carte…">
+    <ul id="cardList" class="list"></ul>
+    <button id="btnDelDeck" class="danger">Supprimer ce paquet</button>
+  </section>
+
+  <!-- STATS -->
+  <section id="view-stats" class="view">
+    <div class="grid" id="statGrid"></div>
+    <div class="panel">
+      <h2>Répartition par boîte</h2>
+      <div id="boxes"></div>
+    </div>
+    <div class="panel">
+      <h2>Sauvegarde</h2>
+      <button id="btnExport">⬇️ Exporter (JSON)</button>
+      <button id="btnImport">⬆️ Importer</button>
+      <input id="fileImport" type="file" accept="application/json" hidden>
+      <button id="btnInstall" class="primary" hidden>📲 Installer l'app</button>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-view="review" class="active">🧠<span>Réviser</span></button>
+  <button data-view="cards">🗂️<span>Cartes</span></button>
+  <button data-view="stats">📊<span>Stats</span></button>
+</nav>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
