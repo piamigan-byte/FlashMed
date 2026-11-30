@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertir l'icône</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 20px; text-align: center; }
+  button { font-size: 1.1rem; padding: 14px 20px; margin: 10px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<h2>Icône FlashMed → PNG</h2>
+<button onclick="exporter(192)">⬇️ icon-192.png</button><br>
+<button onclick="exporter(512)">⬇️ icon-512.png</button>
+<p id="msg"></p>
+
+<script>
+const SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0f766e"/>
+  <rect x="120" y="150" width="272" height="190" rx="24" fill="#fff"/>
+  <path d="M276 175l-60 90h46l-18 60 62-94h-46z" fill="#0f766e"/>
+</svg>`;
+
+function exporter(taille) {
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = c.height = taille;
+    c.getContext('2d').drawImage(img, 0, 0, taille, taille);
+    c.toBlob((blob) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `icon-${taille}.png`;
+      a.click();
+      document.getElementById('msg').textContent = `icon-${taille}.png téléchargé ✅`;
+    }, 'image/png');
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SVG);
+}
+</script>
+</body>
+</html>
