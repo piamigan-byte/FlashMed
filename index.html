@@ -51,6 +51,16 @@
       <div id="boxes"></div>
     </div>
     <div class="panel">
+  <h2>Réglages IA</h2>
+  <select id="provider" aria-label="Fournisseur">
+    <option value="groq">Groq (texte extrait du PDF)</option>
+    <option value="gemini">Gemini (PDF lu directement)</option>
+  </select>
+  <input id="keyGroq" type="password" placeholder="Clé Groq" autocomplete="off">
+  <input id="keyGemini" type="password" placeholder="Clé Gemini" autocomplete="off">
+  <button id="btnSaveKeys" class="primary">Enregistrer</button>
+    </div>
+    <div class="panel">
       <h2>Sauvegarde</h2>
       <button id="btnExport">⬇️ Exporter (JSON)</button>
       <button id="btnImport">⬆️ Importer</button>
