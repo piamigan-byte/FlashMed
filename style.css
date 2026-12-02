@@ -100,3 +100,6 @@ nav button.active span { color: var(--accent); font-weight: 700; }
   opacity: 0; pointer-events: none; transition: .25s; font-size: .9rem;
 }
 #toast.show { opacity: 1; transform: translateX(-50%); }
+.panel select, .panel input[type=password] {
+  width: 100%; max-width: none; margin-bottom: 8px;
+}
