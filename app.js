@@ -327,3 +327,31 @@ $('#fileMerge').addEventListener('change', (e) => {
   if (e.target.files[0]) mergeData(e.target.files[0]);
   e.target.value = '';
 });
+/* ---------- Réglages IA (stockés à part, jamais exportés) ---------- */
+const SKEY = 'flashmed.settings';
+const DEFAULTS = { provider: 'groq', groq: '', gemini: '' };
+
+function loadSettings() {
+  try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(SKEY))); }
+  catch (e) { return Object.assign({}, DEFAULTS); }
+}
+
+let settings = loadSettings();
+
+function fillSettings() {
+  $('#provider').value = settings.provider;
+  $('#keyGroq').value = settings.groq;
+  $('#keyGemini').value = settings.gemini;
+}
+
+$('#btnSaveKeys').addEventListener('click', () => {
+  settings = {
+    provider: $('#provider').value,
+    groq: $('#keyGroq').value.trim(),
+    gemini: $('#keyGemini').value.trim()
+  };
+  localStorage.setItem(SKEY, JSON.stringify(settings));
+  toast('Réglages enregistrés ✅');
+});
+
+fillSettings();
