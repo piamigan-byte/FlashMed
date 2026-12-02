@@ -287,3 +287,43 @@ if ('serviceWorker' in navigator) {
 /* ---------- Démarrage ---------- */
 renderDecks();
 buildQueue();
+/* ---------- Ajouter des cartes sans rien effacer ---------- */
+function mergeData(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const raw = JSON.parse(reader.result);
+      // Formats acceptés : état complet {decks:[...]}, un paquet {name,cards}, ou une liste [{q,a}]
+      let incoming;
+      if (Array.isArray(raw)) incoming = [{ name: 'Importé', cards: raw }];
+      else if (raw && Array.isArray(raw.decks)) incoming = raw.decks;
+      else if (raw && Array.isArray(raw.cards)) incoming = [raw];
+      else throw new Error('format');
+
+      let added = 0;
+      incoming.forEach((src) => {
+        const name = String((src && src.name) || 'Importé').trim();
+        let d = state.decks.find((x) => x.name.toLowerCase() === name.toLowerCase());
+        if (!d) { d = { id: uid(), name, cards: [] }; state.decks.push(d); }
+        const known = new Set(d.cards.map((c) => c.q.trim().toLowerCase()));
+        const cards = src && Array.isArray(src.cards) ? src.cards : [];
+        cards.forEach((c) => {
+          const q = String(c.q || '').trim(), a = String(c.a || '').trim();
+          if (!q || !a || known.has(q.toLowerCase())) return; // on ignore les doublons
+          known.add(q.toLowerCase());
+          d.cards.push({ id: uid(), q, a, box: 1, due: Date.now() });
+          added++;
+        });
+      });
+      save(); renderDecks(); buildQueue(); renderStats();
+      toast(`${added} carte(s) ajoutée(s) ✅`);
+    } catch (e) { toast('Fichier invalide ❌'); }
+  };
+  reader.readAsText(file);
+}
+
+$('#btnMerge').addEventListener('click', () => $('#fileMerge').click());
+$('#fileMerge').addEventListener('change', (e) => {
+  if (e.target.files[0]) mergeData(e.target.files[0]);
+  e.target.value = '';
+});
